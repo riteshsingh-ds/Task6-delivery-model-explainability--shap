@@ -1,0 +1,103 @@
+WORKORA TASK KIT
+Data Science - Task 6 of 7: Explaining a Model and Checking Its Errors
+============================================================================
+
+WHAT THIS TASK IS ABOUT
+-----------------------
+You will open up the delivery-time model from Task 3 before anyone relies on
+it: measure which columns it needs (permutation importance), explain single
+predictions with SHAP, compare its errors across zones, weather and times of
+day, study its 20 largest misses, and say what should change and what the
+model must not be used for.
+
+IN THIS KIT
+-----------
+- START-HERE.txt
+    This guide. Read it first.
+- 1-explain-guide.pdf
+    Permutation importance and SHAP in plain words, a SHAP value worked by
+    hand, how to read the SHAP charts, each step with its code, the results
+    to expect, what the worst errors share, and common problems.
+- 2-explain-starter.ipynb
+    A Python notebook that installs SHAP if needed, rebuilds the Task 3
+    model and draws the SHAP charts. The permutation importance, the error
+    tables, the 20 largest errors and your notes are left for you, with a
+    check cell.
+- 3-model-review-sheet.docx
+    A one-page sheet to collect your numbers as you work: importance, three
+    deliveries, the worst groups, the largest errors, one change and one
+    decision not to make.
+- ds_delivery_times_v1.csv
+    The data: 2,000 made-up food deliveries (order time, zone, distance,
+    weather, traffic, items, vehicle and the minutes each took). A few
+    weather and traffic cells are empty on purpose.
+
+HOW TO WORK THROUGH IT
+----------------------
+1.  Read 1-explain-guide.pdf, especially "Two questions, two tools" and
+    "SHAP for one prediction".
+2.  Open 2-explain-starter.ipynb in Colab, upload ds_delivery_times_v1.csv,
+    then Runtime, Run all.
+3.  Compute permutation importance on the test rows and read the SHAP
+    charts.
+4.  Explain the fast, the average and the very slow delivery.
+5.  Complete the error tables by zone, weather and time of day, and list the
+    20 largest errors.
+6.  Write one change and one decision the model must not make, run the check
+    cell, then share.
+
+WHAT TO HAND IN
+---------------
+- A Colab notebook or GitHub repository link with your importance charts,
+  error tables and notes.
+- Before you submit a link, set its sharing to "Anyone with the link can
+  view" and open it in a private (incognito) window. If it asks you to sign
+  in or request access, the reviewer cannot open it either: change the
+  sharing first.
+
+QUICK CHECK BEFORE YOU SUBMIT
+-----------------------------
+[ ] Permutation importance was computed on the test rows, not the training
+    rows.
+[ ] Every group MAE is shown with the number of deliveries behind it.
+[ ] The notes use numbers from your results, not only words like "bad" or
+    "important".
+[ ] The link opens in a private window without asking to sign in.
+
+TRUSTED PLACES TO LOOK THINGS UP
+--------------------------------
+- Google Colab
+    https://colab.research.google.com/
+    Run Python notebooks in your browser for free. Upload the .ipynb file
+    (and the data file, if any).
+- scikit-learn: permutation feature importance
+    https://scikit-learn.org/stable/modules/permutation_importance.html
+    How shuffling one column measures what a model needs, and why linked
+    columns share the credit.
+- SHAP: an introduction to explainable AI with Shapley values
+    https://shap.readthedocs.io/en/latest/example_notebooks/overviews/An%20introduction%20to%20explainable%20AI%20with%20Shapley%20values.html
+    The SHAP authors explain base values, pushes and the bar, beeswarm and
+    waterfall charts.
+- SHAP: LinearExplainer
+    https://shap.readthedocs.io/en/latest/generated/shap.LinearExplainer.html
+    The explainer the notebook uses for the linear model, with its settings.
+- pandas: group by
+    https://pandas.pydata.org/docs/user_guide/groupby.html
+    Splitting rows into groups and taking the mean and count of each, as in
+    mae_by().
+
+PLEASE NOTE
+-----------
+- The practice data in this kit is made up. It describes no real person or
+  business and is for learning only.
+- The notebook runs in Google Colab or Jupyter. In Colab: Upload notebook
+  (on the start page, or File, then Upload notebook); open the Files panel
+  (the folder in the left-hand bar), add the data file, and only then choose
+  Runtime, Run all.
+- The first cell installs SHAP if Colab does not have it yet. On your own
+  computer, install it once with pip install shap.
+
+----------------------------------------------------------------------------
+Workora made these files for internship practice. The people, patients,
+companies and events in them are made up. You may keep your finished work in
+your portfolio.
